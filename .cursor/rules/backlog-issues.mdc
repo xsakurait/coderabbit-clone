@@ -1,0 +1,24 @@
+---
+description: Work from the file-backed GitHub backlog under .github/issues
+globs:
+alwaysApply: false
+---
+
+# Backlog issues
+
+When the user asks to implement backlog items, pick up work from `.github/issues/*.md` (not only remote GitHub Issues).
+
+## How to choose
+1. Prefer `status: open` or `status: synced` (skip `done`).
+2. Prefer lower priority: `P0` then `P1` then `P2`.
+3. Read the acceptance criteria checkboxes and implement until they are satisfied.
+4. After finishing: mark criteria `[x]`, set `status: done` in frontmatter, and if `github_issue` is set close it with `gh issue close <n>`.
+
+## Sync
+Remote issues are created/updated with:
+
+```bash
+node scripts/sync-github-issues.cjs
+```
+
+See `.github/issues/README.md`.

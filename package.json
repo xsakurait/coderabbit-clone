@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
-    "test": "vitest"
+    "test": "vitest",
+    "sync:issues": "node scripts/sync-github-issues.cjs"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
