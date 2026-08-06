@@ -1,8 +1,14 @@
+import React from 'react';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
+import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 
-export default async function EvaluationPage({ params }: { params: Promise<{ id: string }> }) {
+type EvaluationPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+const EvaluationPage = async ({ params }: EvaluationPageProps) => {
   const resolvedParams = await params;
   const evaluation = await prisma.evaluation.findUnique({
     where: { id: resolvedParams.id },
@@ -21,16 +27,16 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
         
         <div style={{ marginTop: '2rem' }}>
           <h3 className="form-label">AIからのフィードバック</h3>
-          <div style={{ padding: '1rem', backgroundColor: 'var(--bg-color)', borderRadius: 'var(--radius)', whiteSpace: 'pre-wrap' }}>
-            {evaluation.feedback}
+          <div style={{ padding: '1rem', backgroundColor: 'var(--bg-color)', borderRadius: 'var(--radius)' }}>
+            <MarkdownRenderer content={evaluation.feedback} />
           </div>
         </div>
       </div>
 
       <div className="card">
         <h2 className="form-label" style={{ fontSize: '1.5rem' }}>模範解答</h2>
-        <div style={{ padding: '1rem', backgroundColor: 'rgba(16, 185, 129, 0.1)', border: '1px solid var(--success-color)', borderRadius: 'var(--radius)', whiteSpace: 'pre-wrap' }}>
-          {evaluation.modelAnswer}
+        <div style={{ padding: '1rem', backgroundColor: 'rgba(16, 185, 129, 0.1)', border: '1px solid var(--success-color)', borderRadius: 'var(--radius)' }}>
+          <MarkdownRenderer content={evaluation.modelAnswer} />
         </div>
       </div>
 
@@ -41,4 +47,6 @@ export default async function EvaluationPage({ params }: { params: Promise<{ id:
       </div>
     </div>
   );
-}
+};
+
+export default EvaluationPage;

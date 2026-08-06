@@ -1,5 +1,6 @@
 # Base image
-FROM node:20-alpine AS base
+FROM alpine:3.19 AS base
+RUN apk update && apk add --no-cache nodejs npm openssl
 WORKDIR /app
 
 # Install dependencies
@@ -24,6 +25,7 @@ RUN npm run build
 # Production
 FROM base AS production
 ENV NODE_ENV=production
+RUN apk update && apk add --no-cache nodejs npm openssl
 COPY --from=builder /app/public ./public
 # Next.js standalone output
 COPY --from=builder /app/.next/standalone ./

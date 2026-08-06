@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -31,6 +31,44 @@ model Submission {
   reportLayout    String?
   functionalDesign String?
   dbPhysicalDesign String?
+  
+  systemOverviewRd String?
+  conceptualEr     String?
+  screenTransitionRd String?
+  screenListRd     String?
+  externalSystem   String?
+  batchListRd      String?
+  batchFlow        String?
+
+  systemOverviewBd String?
+  networkOverview  String?
+  softwareOverview String?
+  hardwareOverview String?
+  logicalEr        String?
+  screenListBd     String?
+  screenTransitionBd String?
+  individualScreenDesign String?
+  crudDiagram      String?
+  ipoBasic         String?
+  apiBasic         String?
+  externalIfBasic  String?
+  batchListBd      String?
+  batchDefinition  String?
+  batchIpoBasic    String?
+
+  physicalEr       String?
+  sqlList          String?
+  indexDistribution String?
+  moduleStructure  String?
+  classDiagram     String?
+  sequenceDiagram  String?
+  activityDiagram  String?
+  ipoDetailed      String?
+  apiDetailed      String?
+  externalIfDetailed String?
+  batchListDd      String?
+  batchIpoDetailed String?
+  batchSequence    String?
 
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
